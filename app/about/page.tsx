@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import { Container } from '@/components/container'
+import { withCanonical } from '@/lib/site'
 import { CTAButton } from '@/components/cta-button'
 import { FounderBioSection } from '@/components/founder-bio-section'
 import { TimelineSection } from '@/components/timeline-section'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonical('/about', {
   title: 'About',
   description:
     'JEFES Utah LLC develops MailguardAI-247, MissionConnect, and ReFrame as independent projects.',
-}
+})
 
 export default function AboutPage() {
   return (

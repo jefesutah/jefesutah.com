@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import { Container } from '@/components/container'
+import { withCanonical } from '@/lib/site'
 import { TrustSafetySection } from '@/components/trust-safety-section'
 import { AlertBox } from '@/components/alert-box'
 import { CTAButton } from '@/components/cta-button'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonical('/trust-safety', {
   title: 'Trust & Safety',
   description:
     'How JEFES Utah LLC protects you: security by design, minimal data access, transparency, continuous monitoring, and compliance.',
-}
+})
 
 export default function TrustSafetyPage() {
   return (

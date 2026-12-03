@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { Container } from '@/components/container'
+import { withCanonical } from '@/lib/site'
 import { CTAButton } from '@/components/cta-button'
 import { customBuildMailto, customFormats, customSteps } from '@/lib/custom-builds'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonical('/custom', {
   title: 'Custom builds',
   description:
     'JEFES Utah LLC builds custom software for anyone who needs it: progressive web apps, websites, web apps, and other forms. Separate from its other projects.',
-}
+})
 
 export default function CustomPage() {
   return (

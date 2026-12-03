@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
 import { Blocks, Mail, MapPin, ShieldQuestion } from 'lucide-react'
+import { withCanonical } from '@/lib/site'
 import { Container } from '@/components/container'
 import { Card } from '@/components/card'
 import { Grid } from '@/components/grid'
 import { CTAButton } from '@/components/cta-button'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonical('/contact', {
   title: 'Contact',
   description:
     'Get in touch with JEFES Utah LLC. Reach us by email for general questions, security reports, or partnerships.',
-}
+})
 
 const channels = [
   {

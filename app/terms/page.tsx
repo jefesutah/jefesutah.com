@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { LegalTextBlock, type LegalSection } from '@/components/legal-text-block'
+import { withCanonical } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonical('/terms', {
   title: 'Terms of Service',
   description:
     'The terms governing your use of JEFES Utah LLC products and services.',
-}
+})
 
 const sections: LegalSection[] = [
   {

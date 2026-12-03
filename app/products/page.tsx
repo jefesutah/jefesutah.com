@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { Container } from '@/components/container'
+import { withCanonical } from '@/lib/site'
 import { ProductShowcase } from '@/components/product-showcase'
 import { CTAButton } from '@/components/cta-button'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonical('/products', {
   title: 'Products',
   description:
     'MailguardAI-247, MissionConnect, and ReFrame are independent projects developed by JEFES Utah LLC. Each one has its own site.',
-}
+})
 
 export default function ProductsPage() {
   return (
