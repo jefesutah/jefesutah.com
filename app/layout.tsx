@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import './globals.css'
@@ -11,6 +11,13 @@ const inter = Inter({
   display: 'swap',
 })
 
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-fraunces',
+  display: 'swap',
+  style: ['normal', 'italic'],
+})
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',
@@ -19,25 +26,37 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'JEFES Utah LLC — Software, systems, and services done right',
+    default: 'JEFES Utah LLC — MailguardAI-247, MissionConnect, and ReFrame',
     template: '%s — JEFES Utah LLC',
   },
   description:
-    'JEFES Utah LLC creates trustworthy technology — from inbox protection to location safety — designed for real people and built with security at the core.',
-  generator: 'v0.app',
+    'JEFES Utah LLC develops MailguardAI-247, MissionConnect, and ReFrame as independent projects, and takes custom builds such as progressive web apps and websites.',
   keywords: [
     'JEFES Utah',
     'MailguardAI-247',
-    'PinMe365',
+    'MissionConnect',
+    'ReFrame',
+    'doreframe',
     'email security',
-    'location safety',
-    'trustworthy software',
+    'missionary journal',
+    'real-world campaigns',
+    'custom software',
+    'progressive web app',
   ],
+  openGraph: {
+    title: 'JEFES Utah LLC',
+    description:
+      'JEFES Utah LLC develops MailguardAI-247, MissionConnect, and ReFrame as independent projects.',
+    url: 'https://jefesutah.com',
+    siteName: 'JEFES Utah LLC',
+    locale: 'en_US',
+    type: 'website',
+  },
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#1e3a8a',
+  themeColor: '#17202b',
 }
 
 export default function RootLayout({
@@ -48,7 +67,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`light ${inter.variable} ${jetbrainsMono.variable} bg-background`}
+      data-scroll-behavior="smooth"
+      className={`light ${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable} bg-background`}
     >
       <body className="min-h-screen font-sans antialiased">
         <Navbar />

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Mail, MapPin, ShieldQuestion } from 'lucide-react'
+import { Blocks, Mail, MapPin, ShieldQuestion } from 'lucide-react'
 import { Container } from '@/components/container'
 import { Card } from '@/components/card'
 import { Grid } from '@/components/grid'
@@ -20,6 +20,13 @@ const channels = [
     accent: 'text-accent bg-brand-blue/10',
   },
   {
+    icon: Blocks,
+    title: 'Custom builds',
+    detail: 'PWA, web, or another form',
+    href: 'mailto:hello@jefesutah.com?subject=Custom%20build',
+    accent: 'text-brand-amber bg-brand-amber/10',
+  },
+  {
     icon: ShieldQuestion,
     title: 'Security & privacy',
     detail: 'security@jefesutah.com',
@@ -35,16 +42,17 @@ export default function ContactPage() {
         <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
           Contact
         </p>
-        <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+        <h1 className="mt-3 font-display text-5xl leading-[0.95] font-medium tracking-tight text-balance text-foreground sm:text-6xl">
           Let&apos;s talk
         </h1>
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          Whether you have a question about our products, want to report a
-          security issue, or are exploring a partnership, we would love to hear
-          from you.
+          MailguardAI-247, MissionConnect, and ReFrame are separate projects.
+          Name the one you are writing about. For a new build — a progressive
+          web app, a website, or something else — say that it is a custom
+          build.
         </p>
 
-        <Grid cols={2} className="mt-12">
+        <Grid cols={3} className="mt-12">
           {channels.map((channel) => {
             const Icon = channel.icon
             return (

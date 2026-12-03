@@ -5,22 +5,22 @@ const milestones = [
   {
     year: '2023',
     title: 'JEFES Utah LLC founded',
-    body: 'Established in Utah with a mission to build trustworthy technology, security-first, for everyday people.',
+    body: 'Established in Utah. Projects that follow are developed on their own, under the same company.',
   },
   {
     year: '2024',
-    title: 'MailguardAI-247 launched',
-    body: 'Our round-the-clock inbox protection went live, bringing AI-driven phishing and impersonation defense to real users.',
-  },
-  {
-    year: '2025',
-    title: 'PinMe365 enters development',
-    body: 'Work began on a consent-first location safety companion for families and teams who want to stay connected without surveillance.',
+    title: 'MailguardAI-247',
+    body: 'A separate email-security project. It later becomes email threat detection and response, on its own site at mailguardai247.com.',
   },
   {
     year: '2026',
-    title: 'Expanding the platform',
-    body: 'New projects in identity protection and privacy-respecting automation build on the same security-first foundation.',
+    title: 'MissionConnect',
+    body: 'A separate project for missionaries and the people they approve to follow them, at missionconnect.app.',
+  },
+  {
+    year: '2026',
+    title: 'ReFrame',
+    body: 'A separate project for photo routes that end at a destination, at doreframe.com.',
   },
 ]
 
@@ -29,12 +29,12 @@ export function TimelineSection() {
     <section className="border-t border-border bg-card py-20 sm:py-24">
       <Container>
         <SectionHeader
-          eyebrow="Company Timeline"
-          title="How we have grown"
+          eyebrow="Timeline"
+          title="Independent projects from one company"
         />
         <ol className="mt-12 flex flex-col">
           {milestones.map((milestone, index) => (
-            <li key={milestone.year} className="flex gap-6">
+            <li key={milestone.title} className="flex gap-6">
               <div className="flex flex-col items-center">
                 <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-sm font-bold text-primary-foreground">
                   {milestone.year}

@@ -28,7 +28,7 @@ export function SectionHeader({
           {eyebrow}
         </span>
       )}
-      <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h2 className="font-display text-4xl leading-tight font-medium tracking-tight text-balance text-foreground sm:text-5xl">
         {title}
       </h2>
       {description && (

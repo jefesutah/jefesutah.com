@@ -6,6 +6,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --color-brand-blue: var(--brand-blue);
   --color-brand-green: var(--brand-green);
@@ -52,27 +53,27 @@
 
 :root {
   color-scheme: light;
-  --background: #f8fafc;
-  --foreground: #1e293b;
-  --card: #ffffff;
-  --card-foreground: #1e293b;
-  --popover: #ffffff;
-  --popover-foreground: #1e293b;
-  --primary: #1e3a8a;
-  --primary-foreground: #f8fafc;
-  --secondary: #334155;
-  --secondary-foreground: #f8fafc;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #3b82f6;
-  --accent-foreground: #f8fafc;
-  --destructive: #dc2626;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #3b82f6;
-  --brand-blue: #3b82f6;
-  --brand-green: #10b981;
-  --brand-amber: #f59e0b;
+  --background: #f3eee6;
+  --foreground: #1c1915;
+  --card: #fffdf8;
+  --card-foreground: #1c1915;
+  --popover: #fffdf8;
+  --popover-foreground: #1c1915;
+  --primary: #17202b;
+  --primary-foreground: #f6f1e8;
+  --secondary: #2a3340;
+  --secondary-foreground: #f6f1e8;
+  --muted: #ebe4d8;
+  --muted-foreground: #5e574e;
+  --accent: #9a3f1a;
+  --accent-foreground: #f6f1e8;
+  --destructive: #9f2d2d;
+  --border: #e3d9cc;
+  --input: #e3d9cc;
+  --ring: #9a3f1a;
+  --brand-blue: #0f6e6b;
+  --brand-green: #2c6b45;
+  --brand-amber: #9a5b12;
   --chart-1: #1e3a8a;
   --chart-2: #3b82f6;
   --chart-3: #10b981;
@@ -162,10 +163,21 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+  }
+  ::selection {
+    background: #f0c7a4;
+    color: #1c1915;
   }
 }

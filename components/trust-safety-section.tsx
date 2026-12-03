@@ -22,7 +22,7 @@ export const trustPillars: Pillar[] = [
   {
     icon: ShieldCheck,
     title: 'Security by design',
-    body: 'Threat modeling, encryption in transit and at rest, and least-privilege access are baked into every product from the first line of code.',
+    body: 'Threat modeling, encryption in transit and at rest, and least-privilege access are part of how each project is built, inside that project.',
   },
   {
     icon: MinusCircle,

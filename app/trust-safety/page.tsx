@@ -18,13 +18,14 @@ export default function TrustSafetyPage() {
           <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
             Trust &amp; Safety
           </p>
-          <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            Security is the foundation, not the finish
+          <h1 className="mt-3 font-display text-5xl leading-[0.95] font-medium tracking-tight text-balance text-foreground sm:text-6xl">
+            Each project keeps its own promises.
           </h1>
           <p className="mt-6 text-pretty text-lg leading-relaxed text-muted-foreground">
-            Trust is something we earn continuously. These are the commitments
-            that shape how we design, build, and operate every JEFES Utah
-            product.
+            MailguardAI-247, MissionConnect, and ReFrame are independent.
+            Each publishes its own privacy policy and terms on its own site.
+            This page is how JEFES Utah LLC handles company matters, and how
+            it builds each project on its own.
           </p>
         </Container>
       </section>

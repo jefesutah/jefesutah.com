@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/products', label: 'Products' },
+  { href: '/custom', label: 'Custom' },
   { href: '/trust-safety', label: 'Trust & Safety' },
   { href: '/contact', label: 'Contact' },
 ]

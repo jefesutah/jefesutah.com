@@ -9,15 +9,16 @@ const footerNav = [
     links: [
       { href: '/about', label: 'About' },
       { href: '/products', label: 'Products' },
+      { href: '/custom', label: 'Custom builds' },
       { href: '/contact', label: 'Contact' },
     ],
   },
   {
     heading: 'Products',
     links: [
-      { href: '/products#mailguard', label: 'MailguardAI-247' },
-      { href: '/products#pinme', label: 'PinMe365' },
-      { href: '/products#future', label: 'Future Projects' },
+      { href: 'https://mailguardai247.com', label: 'MailguardAI-247' },
+      { href: 'https://www.missionconnect.app', label: 'MissionConnect' },
+      { href: 'https://www.doreframe.com', label: 'ReFrame' },
     ],
   },
   {
@@ -38,8 +39,9 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             <Logo />
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Building software, systems, and services that do things right —
-              with security at the core.
+              JEFES Utah LLC develops independent software, and it takes
+              custom builds. MailguardAI-247, MissionConnect, and ReFrame
+              stay separate projects.
             </p>
             <a
               href="mailto:hello@jefesutah.com"
@@ -58,12 +60,23 @@ export function Footer() {
               <ul className="flex flex-col gap-2">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {link.label}
-                    </Link>
+                    {link.href.startsWith('http') ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
