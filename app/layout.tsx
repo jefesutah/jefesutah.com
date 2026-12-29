@@ -52,6 +52,8 @@ export const metadata: Metadata = {
     'ReFrame',
     'doreframe',
     'email security',
+    'email threat detection and response',
+    'MSP email security partner program',
     'missionary journal',
     'real-world campaigns',
     'custom software',

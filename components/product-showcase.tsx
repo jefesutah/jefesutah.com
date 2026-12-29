@@ -3,7 +3,7 @@ import { CTAButton } from '@/components/cta-button'
 import { FeatureList } from '@/components/feature-list'
 import { ProductArt } from '@/components/product-art'
 import { SectionHeader } from '@/components/section-header'
-import { products, type Product } from '@/lib/products'
+import { products, type Product, type ProductPartnership } from '@/lib/products'
 import { cn } from '@/lib/utils'
 
 const wash: Record<Product['accent'], string> = {
@@ -75,10 +75,16 @@ export function ProductShowcase({
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {mode === 'detail' ? product.note : product.summary}
                   </p>
-                  <div className="mt-auto pt-2">
+                  <div className="mt-auto flex flex-wrap gap-3 pt-2">
                     <CTAButton href={product.href} withArrow>
                       Open {product.domain}
                     </CTAButton>
+                    {mode === 'detail' &&
+                      product.links.map((link) => (
+                        <CTAButton key={link.href} href={link.href} variant="secondary" withArrow>
+                          {link.label}
+                        </CTAButton>
+                      ))}
                   </div>
                 </div>
                 <div className={cn('min-h-72', wash[product.accent])}>
@@ -103,10 +109,83 @@ export function ProductShowcase({
                   ))}
                 </ol>
               )}
+
+              {product.partnership && (
+                <Partnership partnership={product.partnership} detailed={mode === 'detail'} />
+              )}
             </article>
           ))}
         </div>
       </Container>
+    </section>
+  )
+}
+
+function Partnership({
+  partnership,
+  detailed,
+}: {
+  partnership: ProductPartnership
+  detailed: boolean
+}) {
+  const links = detailed ? partnership.links : partnership.links.slice(0, 1)
+
+  return (
+    <section
+      id={partnership.id}
+      aria-labelledby={`${partnership.id}-title`}
+      className="scroll-mt-24 bg-[#12302f] p-7 text-[#f6f1e8] sm:p-10"
+    >
+      <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#8fd3cc] uppercase">
+        {partnership.eyebrow}
+      </p>
+      <h4
+        id={`${partnership.id}-title`}
+        className="mt-3 max-w-2xl font-display text-3xl leading-tight tracking-tight text-pretty sm:text-4xl"
+      >
+        {partnership.title}
+      </h4>
+      <p className="mt-4 max-w-3xl text-pretty leading-relaxed text-[#cfe0dd]">
+        {partnership.description}
+      </p>
+
+      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {partnership.features.map((feature) => (
+          <li key={feature.title} className="border-t border-white/15 pt-4">
+            <h5 className="font-semibold">{feature.title}</h5>
+            <p className="mt-2 text-sm leading-relaxed text-[#cfe0dd]">{feature.body}</p>
+          </li>
+        ))}
+      </ul>
+
+      {detailed && (
+        <div className="mt-8">
+          <h5 className="font-mono text-xs tracking-[0.16em] text-[#8fd3cc] uppercase">
+            Editions partners resell
+          </h5>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+            {partnership.editions.map((edition) => (
+              <li key={edition.title} className="rounded-xl border border-white/10 bg-white/5 p-4">
+                <p className="font-semibold">{edition.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[#cfe0dd]">{edition.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <p className="mt-8 max-w-3xl text-sm leading-relaxed text-[#cfe0dd]">{partnership.note}</p>
+
+      <div className="mt-6 flex flex-wrap gap-3">
+        <CTAButton href={partnership.primaryLink.href} variant="light" withArrow>
+          {partnership.primaryLink.label}
+        </CTAButton>
+        {links.map((link) => (
+          <CTAButton key={link.href} href={link.href} variant="inverse" withArrow>
+            {link.label}
+          </CTAButton>
+        ))}
+      </div>
     </section>
   )
 }

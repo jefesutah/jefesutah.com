@@ -30,14 +30,14 @@ function MailguardArt() {
         label="Message"
         verdict="Suspicious"
         tone="hold"
-        meta="Read it before you click"
+        meta="Threat cautious · Fraud clear"
         featured
       />
       <Stamp
         label="Fraud"
         verdict="Dangerous"
         tone="stop"
-        meta="Held before the inbox"
+        meta="Threat high · Held before the inbox"
       />
       <p className="px-1 text-center font-mono text-[10px] tracking-wide text-[#5e574e] uppercase">
         Illustrative stamps — you act in your own mailbox
@@ -83,7 +83,7 @@ function Stamp({
       <p className="mt-2 text-xs text-[#5e574e]">{meta}</p>
       <div className="mt-3 flex gap-2">
         <span className="rounded-full bg-[#1c2430] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#f6f1e8] uppercase">
-          Allow / Trust
+          {tone === 'clear' ? 'Not safe?' : 'Allow / Trust'}
         </span>
         <span className="rounded-full border border-[#e3d9cc] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#5e574e] uppercase">
           Block
@@ -107,9 +107,9 @@ function MissionArt() {
         </div>
         <div className="space-y-3 px-5 py-4">
           {[
-            ['Shared as a post', 'The family who follows'],
-            ['Area', 'This transfer, this companion'],
-            ['Contact', 'A person, remembered by name'],
+            ['Feed', 'Post once, family follows'],
+            ['Photos', 'Every photo, one library'],
+            ['Service map', 'Areas, transfers, companions'],
           ].map(([title, body]) => (
             <div key={title} className="flex items-baseline justify-between gap-4">
               <p className="text-sm font-semibold text-[#1c1915]">{title}</p>
@@ -121,7 +121,7 @@ function MissionArt() {
           <p className="font-mono text-[10px] tracking-[0.14em] text-[#8a8175] uppercase">
             Followers · approved
           </p>
-          <p className="text-xs text-[#5e574e]">Home labors with you</p>
+          <p className="text-xs text-[#5e574e]">Family follows with you</p>
         </div>
       </div>
     </div>
@@ -130,16 +130,17 @@ function MissionArt() {
 
 function ReframeArt() {
   const stops = [
-    { n: '01', name: 'Library quad', state: 'Matched' },
-    { n: '02', name: 'Student services', state: 'Matched' },
-    { n: '03', name: 'Main Street Grill', state: 'Destination' },
+    { n: '01', name: 'Clock tower', state: 'Matched' },
+    { n: '02', name: 'Town square', state: 'Matched' },
+    { n: '03', name: 'Riverside mural', state: 'Matched' },
+    { n: '04', name: 'Main Street Grill', state: 'Destination' },
   ]
 
   return (
     <div className="flex h-full flex-col justify-center p-6 sm:p-8">
       <div className="rounded-2xl border border-[#e3d9cc] bg-[#fffdf8] p-5 shadow-sm">
         <p className="font-mono text-[10px] tracking-[0.16em] text-[#2c6b45] uppercase">
-          Route · in the browser
+          Find the Spot · Match the Shot
         </p>
         <ol className="mt-4 space-y-3">
           {stops.map((stop) => (
@@ -161,10 +162,10 @@ function ReframeArt() {
             Reward unlocked
           </p>
           <p className="mt-1 font-display text-2xl leading-tight">
-            Show the PIN at the counter.
+            Free appetizer with an entrée.
           </p>
           <p className="mt-2 text-xs text-[#d5e6db]">
-            Example offer — live campaigns use yours.
+            Example Reward — redeemed with a Store PIN.
           </p>
         </div>
       </div>

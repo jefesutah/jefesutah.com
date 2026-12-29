@@ -10,17 +10,17 @@ const milestones = [
   {
     year: '2024',
     title: 'MailguardAI-247',
-    body: 'A separate email-security project. It later becomes email threat detection and response, on its own site at mailguardai247.com.',
+    body: 'A separate email-security project. It later becomes Email Threat Detection & Response for individuals, small businesses, and MSP partners, on its own site at mailguardai247.com.',
   },
   {
     year: '2026',
     title: 'MissionConnect',
-    body: 'A separate project for missionaries and the people they approve to follow them, at missionconnect.app.',
+    body: 'A separate missionary journal and family follower feed, where missionaries approve who follows them, at missionconnect.app.',
   },
   {
     year: '2026',
     title: 'ReFrame',
-    body: 'A separate project for photo routes that end at a destination, at doreframe.com.',
+    body: 'A separate project for photo-based Campaigns that turn real-world engagement into opportunity, at doreframe.com.',
   },
 ]
 

@@ -17,6 +17,7 @@ const footerNav = [
     heading: 'Products',
     links: [
       { href: 'https://mailguardai247.com', label: 'MailguardAI-247' },
+      { href: 'https://mailguardai247.com/msp', label: 'MailguardAI-247 for MSPs' },
       { href: 'https://www.missionconnect.app', label: 'MissionConnect' },
       { href: 'https://www.doreframe.com', label: 'ReFrame' },
     ],
